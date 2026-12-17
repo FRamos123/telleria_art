@@ -315,8 +315,6 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 			<header>
 				<div class="mb-space-xs flex flex-wrap items-center gap-space-xs font-label-caption text-label-caption uppercase text-primary">
 					<span>{messages.artworkCatalogedPiece}</span>
-					<span aria-hidden="true">·</span>
-					<span>{artwork.inventoryNumber}</span>
 				</div>
 				<h1 class="mb-space-sm mt-0 break-words font-headline-lg-mobile text-headline-lg-mobile text-on-surface desktop:font-headline-lg desktop:text-headline-lg">
 					{translation.title}
@@ -455,8 +453,6 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 							<div class="space-y-space-xs">
 								<div class="flex flex-wrap items-center gap-space-xs font-label-caption text-label-caption uppercase text-primary">
 									<span>{messages.artworkCatalogedPiece}</span>
-									<span aria-hidden="true">·</span>
-									<span>{nextArtwork.artwork.inventoryNumber}</span>
 								</div>
 								<h3 class="m-0 font-headline-md text-headline-md text-on-surface">
 									<a
@@ -494,7 +490,7 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 								{messages.artworkNextInSeriesAction}
 							</a>
 							<span class="font-label-caption text-label-caption uppercase text-on-surface-variant">
-								{visibleSeries.name} · {nextArtwork.artwork.inventoryNumber}
+								{visibleSeries.name}
 							</span>
 						</div>
 					</div>
@@ -522,7 +518,6 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 				<h2 id="darkroom-modal-title" class="m-0 font-headline-sm text-headline-sm text-on-surface">
 					<span class="font-body-md text-body-md italic text-on-surface-variant">{messages.artistName} —</span>{' '}
 					{translation.title} ({artwork.year}){' '}
-					<span class="font-label-technical text-label-technical uppercase text-on-surface-variant">[{artwork.inventoryNumber}]</span>
 				</h2>
 			</div>
 		</div>
