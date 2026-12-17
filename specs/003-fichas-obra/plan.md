@@ -159,3 +159,8 @@ Todos los archivos están bajo `web/src/` o `studio/schemaTypes/`, estructuras e
 | RNF-1–RNF-7 | Diccionarios, etiquetas/tokens AA, salida Astro estática, metadatos/hreflang, imágenes y verificación Chrome DevTools/Lighthouse.
 
 La fase siguiente es redactar/revisar `tasks.md` solo tras aprobación explícita de este plan; las tareas de schema/tipo y la interpretación del campo legado requieren además la autorización indicada arriba.
+## Cambio transversal 002/003/006 — Inventario fuera de la interfaz
+
+Alcance aprobado el 2026-12-17. Retirar los puntos de renderizado de inventario en las tarjetas, cabecera, cita y nota de taller; revisar portada, navegación y fichas ES/EN. El título de pestaña usará título de obra y año; para homónimos del mismo año se distinguirán las fichas del idioma con un ordinal. Conservar `VisualArtwork.identifier`, validación y ordenación.
+
+Verificación: recorrer el HTML compilado para detectar inventario en el cuerpo (incluidos atributos y cita copiable, excluidos datos estructurados) y el título de pestaña. Mantener la prueba positiva del identificador JSON-LD y la unicidad de títulos. Ejecutar `pnpm --dir web verify` con datos de producción de solo lectura y revisar portada y ficha en móvil y escritorio.

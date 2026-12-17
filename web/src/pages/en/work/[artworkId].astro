@@ -1,7 +1,7 @@
 ---
 import ArtworkContent from '../../../components/ArtworkContent.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { sortArtworksForCatalog } from '../../../domain/catalog-presentation';
+import { artworkTitleYear, sortArtworksForCatalog } from '../../../domain/catalog-presentation';
 import { getMessages } from '../../../i18n';
 import { createResponsiveImage } from '../../../infrastructure/sanity/image-url';
 import { loadCatalogContent } from '../../../infrastructure/sanity/catalog-content';
@@ -42,6 +42,7 @@ export async function getStaticPaths() {
 		return [{
 			params: { artworkId: artwork.id },
 			props: {
+				titleYear: artworkTitleYear(artwork, catalog.artworks, locale),
 				artwork,
 				criticalTexts: catalog.criticalTexts,
 				exhibitions: catalog.exhibitions,
@@ -63,7 +64,7 @@ const translation = artwork.translations[locale];
 if (!translation) throw new Error(`Artwork ${artwork.id} has no complete published ${locale} translation.`);
 
 const messages = getMessages(locale);
-const title = `${translation.title} · ${artwork.inventoryNumber} · ${locale.toUpperCase()} — ${messages.brandName}`;
+const title = `${translation.title} · ${Astro.props.titleYear} · ${locale.toUpperCase()} — ${messages.brandName}`;
 const canonicalPath = `/en/work/${encodeURIComponent(artwork.id)}/`;
 const alternatePaths = { es: `/obra/${encodeURIComponent(artwork.id)}/` };
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? new URL('https://telleria-art.pages.dev')).href;

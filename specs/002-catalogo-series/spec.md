@@ -116,3 +116,6 @@ Permitir que visitantes exploren las obras y series publicadas, consulten las ob
 ## Dudas abiertas
 
 - Ninguna. El texto SEO ES/EN del catálogo fue proporcionado y publicado por el artista en `development` (2026-10-19) y la verificación Lighthouse de T19 se completó; para futuras obras, el texto autoral se mantiene en el campo correspondiente de cada ficha.
+## Cambio aprobado — Inventario fuera de la interfaz pública (2026-12-17)
+
+Sustituye la referencia visible de la definición «Tarjeta de obra»: las tarjetas mostrarán la serie cuando corresponda y omitirán esa referencia cuando falte la serie. Ninguna página ES/EN, incluida la navegación compartida, presentará el número de inventario como texto, alternativa accesible o etiqueta. Se mantiene el orden interno de RF-2.

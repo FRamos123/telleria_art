@@ -118,3 +118,6 @@ Spec de referencia: `spec.md` (borrador de cambio pendiente de aprobación para 
 
 Hay **22 tareas**, por lo que se propone dividir la spec antes de iniciar la implementación en tres entregas coordinadas: **003A, contenido localizado y elegibilidad** (T1–T5); **003B, fichas estáticas y metadatos** (T6–T11); y **003C, sitemaps y validación de publicación** (T12–T20, más T21–T22 ya ejecutadas). Es una propuesta de planificación; no cambia por sí sola la spec aprobada ni su alcance.
 - **Cierre (2026-10-19):** las 22 tareas están marcadas como hechas; auditoría RF por RF contra `va9sgl77/development` y `pnpm --dir web verify` (307 tests). Con las limitaciones registradas: estados no `disponible` y textos críticos publicados solo fijados por pruebas de componente (sin contenido real del artista), y capturas de detalle de `design/` no abribles (comparado con `design/tokens.md`). `spec.md` pasa a «implementada». La tarea T21 añadida depende de aprobar el cambio de HU-5/RF-8 en `spec.md` y `plan.md`.
+## Cambio transversal 002/003/006 — Inventario fuera de la interfaz
+
+- [x] **Retirar el inventario de la presentación pública ES/EN.** Verificadas las 119 páginas y 438 pruebas con datos de producción; portada ES y ficha EN revisadas en móvil y escritorio.

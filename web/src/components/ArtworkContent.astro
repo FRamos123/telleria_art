@@ -11,7 +11,6 @@ import type {
 import type { ResponsiveImage } from '../infrastructure/sanity/image-url';
 import AvailabilityLabel from './AvailabilityLabel.astro';
 import EditorialImage from './EditorialImage.astro';
-import InventoryBadge from './InventoryBadge.astro';
 import ArtworkTechnicalSheet from './ArtworkTechnicalSheet.astro';
 import ArtworkCriticalTexts from './ArtworkCriticalTexts.astro';
 
@@ -61,7 +60,7 @@ const contactHref = locale === 'es'
 	: `/en/contact/?artwork=${encodeURIComponent(artwork.id)}`;
 const numberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 const dimensions = `${numberFormat.format(artwork.heightCm)} × ${numberFormat.format(artwork.widthCm)} ${messages.centimeterUnit}`;
-const citationText = `${messages.artistName}, «${translation.title}» (${artwork.year}). ${translation.technique}, ${translation.support}, ${dimensions}. ${artwork.inventoryNumber}. ${canonicalUrl}`;
+const citationText = `${messages.artistName}, «${translation.title}» (${artwork.year}). ${translation.technique}, ${translation.support}, ${dimensions}. ${canonicalUrl}`;
 
 const associatedCriticalTextIds = new Set(artwork.optional.criticalTextIds ?? []);
 const relatedCriticalTexts = criticalTexts.flatMap((criticalText) => {
@@ -396,7 +395,7 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 					<div class={relatedCriticalTexts.length > 0 ? 'tablet:col-span-8 desktop:col-span-5' : 'tablet:col-span-8 desktop:col-span-12'}>
 						<section aria-labelledby="artwork-workshop-note-title" class="border-l-2 border-primary bg-surface-container-lowest p-space-lg">
 							<div class="mb-space-xs font-label-caption text-label-caption uppercase text-primary">
-								{artwork.inventoryNumber} · {artwork.year}
+								{artwork.year}
 							</div>
 							<h2 id="artwork-workshop-note-title" class="mb-space-sm mt-0 font-headline-sm text-headline-sm text-on-surface">
 								{messages.workshopNote}

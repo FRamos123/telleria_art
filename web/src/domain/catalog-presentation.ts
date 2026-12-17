@@ -58,6 +58,14 @@ export function selectRecentHomeArtworks<T extends HomeArtworkSortable>(
 		.slice(0, MAX_HOME_ARTWORKS)
 }
 
+export function artworkTitleYear(artwork: LocalizedTitleEntry & { year: number }, artworks: readonly (LocalizedTitleEntry & { year: number })[], locale: PublicationLanguage): string {
+	const title = artwork.translations[locale]?.title.trim()
+	const matches = artworks.filter((candidate) =>
+		candidate.year === artwork.year && candidate.translations[locale]?.title.trim() === title,
+	).map((candidate) => candidate.id).sort()
+	return matches.length > 1 ? `${artwork.year} (${matches.indexOf(artwork.id) + 1})` : String(artwork.year)
+}
+
 interface HomeExhibitionCandidate {
 	id: string
 	startDate: CalendarDate

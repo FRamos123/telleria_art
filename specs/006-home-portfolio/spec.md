@@ -102,3 +102,6 @@ El contenido visible se limita a textos aprobados y contenido real publicado. No
 ## Dudas abiertas
 
 Ninguna. El texto de presentación ES/EN es opcional y no se mostrará hasta que la persona artista aporte y apruebe cada versión. Esta revisión no modifica el aviso legal de Spec 005.
+## Cambio aprobado — Inventario fuera de la interfaz pública (2026-12-17)
+
+Modifica RF-5 y su criterio de finalización: los bloques de obra de ambas portadas se mostrarán sin placa ni texto de inventario, también para lectores de pantalla.

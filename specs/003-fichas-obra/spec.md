@@ -100,3 +100,6 @@ Esta versión es informativa. No ofrece compras ni checkout y no afirma ni sugie
 ## Dudas abiertas
 
 - Ninguna para el alcance de esta spec. Las decisiones comerciales quedan fuera de alcance y requieren una spec comercial aprobada.
+## Cambio aprobado — Inventario fuera de la interfaz pública (2026-12-17)
+
+Modifica RF-1 y RF-15: la ficha omitirá el inventario del contenido visible y accesible, las migas de pan, la cita copiable y la navegación entre obras. El título de la pestaña también lo omitirá y seguirá distinguiendo las obras homónimas. El identificador podrá permanecer en datos estructurados y metadatos SEO no visibles. Seguirá siendo obligatorio en el catálogo interno.

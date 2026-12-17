@@ -23,6 +23,17 @@ function readMetaTitle(page: string): string | undefined {
 }
 
 describe('static build output', () => {
+	it('keeps inventory numbers out of every public page body and browser title', () => {
+		const directory = new URL('../../dist/', import.meta.url);
+		for (const path of readdirSync(directory, { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.html'))) {
+			const html = readBuildPage(path);
+			const body = html.split(/<body\b[^>]*>/iu)[1];
+			expect(body, path).toBeDefined();
+			const publicContent = body!.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/giu, '');
+			expect(`${readMetaTitle(html)} ${publicContent}`, path).not.toMatch(/AFT-\d{4}-\d{3}/iu);
+		}
+	});
+
 	it('contains the Spanish home, English home, and bilingual 404 page', () => {
 		const spanishHome = readBuildPage('index.html');
 		const englishHome = readBuildPage('en/index.html');
@@ -807,11 +818,12 @@ function staticPagePath(pageUrl: string): string {
 
 function decodeXmlAttribute(value: string): string {
 	return value
-		.replaceAll('&amp;', '&')
 		.replaceAll('&quot;', '"')
+		.replaceAll('&#39;', "'")
 		.replaceAll('&apos;', "'")
 		.replaceAll('&lt;', '<')
-		.replaceAll('&gt;', '>');
+		.replaceAll('&gt;', '>')
+		.replaceAll('&amp;', '&');
 }
 
 	it('server-renders localized mandatory artwork fields on every emitted ficha', () => {
@@ -842,7 +854,6 @@ function decodeXmlAttribute(value: string): string {
 
 			const inventory = typeof structuredData.identifier === 'string' ? structuredData.identifier : '';
 			expect(inventory).toMatch(/^AFT-\d{4}-\d{3}$/u);
-			expect(unescapedHtml).toContain(`>${inventory}<`);
 		}
 	});
 
@@ -967,11 +978,8 @@ function decodeXmlAttribute(value: string): string {
 		}
 
 		for (const page of fichas) {
-			const structuredData = readArtworkJsonLd(page.html);
-			const inventory = typeof structuredData.identifier === 'string' ? structuredData.identifier : '';
-
 			const title = page.html.match(/<title>([\s\S]*?)<\/title>/u)?.[1] ?? '';
-			expect(title).toContain(inventory);
+			expect(decodeXmlAttribute(title)).toContain(String(readArtworkJsonLd(page.html).name));
 			expect(title).toContain(`· ${page.locale.toUpperCase()} —`);
 
 			expect(page.html.match(/<link rel="canonical" href="([^"]*)"/u)?.[1]).toBe(

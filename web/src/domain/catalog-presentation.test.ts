@@ -3,6 +3,7 @@ import { createInventoryNumber } from './inventory-number'
 import { createCalendarDate } from './calendar-date'
 import {
 	assertUniqueSeoMetadata,
+	artworkTitleYear,
 	deriveCriticalTextMetaDescription,
 	deriveExhibitionMetaDescription,
 	deriveSeriesMetaDescription,
@@ -15,6 +16,15 @@ import {
 } from './catalog-presentation'
 
 const currentYear = 2026
+
+it('distinguishes same-year namesakes only in the language where titles coincide', () => {
+	const first = { id: 'a', year: 2020, translations: { es: { title: 'Uno' }, en: { title: 'One' } } }
+	const second = { id: 'b', year: 2020, translations: { es: { title: 'Uno' }, en: { title: 'Another' } } }
+	const artworks = [second, first]
+	expect(artworkTitleYear(first, artworks, 'es')).toBe('2020 (1)')
+	expect(artworkTitleYear(second, artworks, 'es')).toBe('2020 (2)')
+	expect(artworkTitleYear(second, artworks, 'en')).toBe('2020')
+})
 
 function homeArtwork(id: string, year: number) {
 	return { id, year }

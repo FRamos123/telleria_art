@@ -474,7 +474,7 @@ describe('catalog presentation components', () => {
 		expect(artworkCriticalTexts).toContain('href={text.href}');
 	});
 
-	it('renders an enriched linked artwork card with image, textual availability, inventory/series metadata, technical details, and no commercial actions', () => {
+	it('renders an enriched linked artwork card with image, textual availability, optional series, technical details, and no commercial actions', () => {
 		expect(artworkCard).toContain('EditorialImage');
 		expect(artworkCard).toContain('translation?.title.trim()');
 		expect(artworkCard).toContain('artwork.year');
