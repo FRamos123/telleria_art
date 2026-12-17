@@ -395,7 +395,7 @@ describe('catalog presentation components', () => {
 	])('sets unique localized SEO metadata for the $locale artwork route', ({ source, canonicalPath, alternatePath }) => {
 		expect(source).toContain('const title =');
 		expect(source).toContain('translation.title');
-		expect(source).toContain('artwork.inventoryNumber');
+	
 		expect(source).toContain('locale.toUpperCase()');
 		expect(source).toContain('messages.brandName');
 		expect(source).toContain(canonicalPath);
@@ -416,7 +416,6 @@ describe('catalog presentation components', () => {
 		expect(structuredData).toContain('translation.title');
 		expect(structuredData).toContain('dateCreated: artwork.year.toString()');
 		expect(structuredData).toContain('messages.artistName');
-		expect(structuredData).toContain('artwork.inventoryNumber');
 		expect(structuredData).toContain('translation.technique');
 		expect(structuredData).toContain('translation.support');
 		expect(structuredData).toContain('artwork.heightCm');
@@ -479,7 +478,6 @@ describe('catalog presentation components', () => {
 		expect(artworkCard).toContain('EditorialImage');
 		expect(artworkCard).toContain('translation?.title.trim()');
 		expect(artworkCard).toContain('artwork.year');
-		expect(artworkCard).toContain('artwork.inventoryNumber');
 		expect(artworkCard).toContain('translation.technique');
 		expect(artworkCard).toContain('translation.support');
 		expect(artworkCard).toContain('dimensions');

@@ -61,7 +61,7 @@ const validCard = translation
 					<div class="mt-space-md flex min-w-0 flex-col gap-space-xs">
 						<div class="flex flex-wrap items-baseline justify-between gap-space-xs">
 							<span class="font-label-caption text-label-caption uppercase text-on-surface-variant">
-								{resolvedSeriesName ? `${messages.series}: ${resolvedSeriesName} · ${artwork.inventoryNumber}` : artwork.inventoryNumber}
+								{resolvedSeriesName ? `${messages.series}: ${resolvedSeriesName}` : artwork.inventoryNumber}
 							</span>
 							<time class="font-label-technical text-label-technical text-primary" datetime={String(artwork.year)}>
 								{artwork.year}
