@@ -865,7 +865,9 @@ function decodeXmlAttribute(value: string): string {
 			}
 
 			const dimensions = entries.get(expectation.dimensions) ?? '';
-			expect(dimensions).toBe(`${quantitativeValue(structuredData, 'height')} × ${quantitativeValue(structuredData, 'width')} ${expectation.centimeterUnit}`);
+			const height = quantitativeValue(structuredData, 'height').toLocaleString(locale);
+			const width = quantitativeValue(structuredData, 'width').toLocaleString(locale);
+			expect(dimensions).toBe(`${height} × ${width} ${expectation.centimeterUnit}`);
 			expect((structuredData.height as Record<string, unknown>).unitText).toBe(expectation.centimeterUnit);
 			expect((structuredData.width as Record<string, unknown>).unitText).toBe(expectation.centimeterUnit);
 

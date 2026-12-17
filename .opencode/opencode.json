@@ -10,6 +10,11 @@
           "chrome-devtools-mcp@latest",
           "--no-usage-statistics"
         ]
+      },
+      "sanity": {
+        "type": "remote",
+        "url": "https://mcp.sanity.io",
+        "oauth": {}
       }
     }
   }
