@@ -69,7 +69,7 @@ const canonicalPath = `/obra/${encodeURIComponent(artwork.id)}/`;
 const alternatePaths = artwork.translations.en
 	? { en: `/en/work/${encodeURIComponent(artwork.id)}/` }
 	: {};
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? new URL('https://telleria-art.pages.dev')).href;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? new URL('https://artelleria.com')).href;
 ---
 
 <BaseLayout locale={locale} title={title} description={translation.seoDescription} canonicalPath={canonicalPath} alternatePaths={alternatePaths}>

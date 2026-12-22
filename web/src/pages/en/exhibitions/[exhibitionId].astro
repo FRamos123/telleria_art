@@ -71,7 +71,7 @@ const alternatePaths: Partial<Record<Locale, string>> = {
 		: {}),
 	...(exhibition.translations.en ? { en: exhibitionPath } : {}),
 };
-const siteUrl = Astro.site ?? new URL('https://telleria-art.pages.dev');
+const siteUrl = Astro.site ?? new URL('https://artelleria.com');
 const canonicalUrl = new URL(exhibitionPath, siteUrl).href;
 const title = `${translation.title} — ${messages.exhibitionsTitle}`;
 const dateFormatter = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });

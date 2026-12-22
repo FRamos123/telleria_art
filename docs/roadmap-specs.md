@@ -84,7 +84,7 @@ Pega este bloque antes del texto de la spec elegida:
 
 **Texto para lanzar cuando tengas el dominio:**
 
-> Redacta la spec 008 para migrar la identidad pública desde `telleria-art.pages.dev` al dominio que te indicaré. Pregúntame primero el dominio y qué comportamiento deseo para las URLs antiguas. Define los requisitos de Cloudflare, canonical, hreflang, redirecciones y comprobaciones SEO; no cambies configuración ni DNS durante la fase de spec.
+> Redacta la spec 008 para migrar la identidad pública desde `artelleria.com` al dominio que te indicaré. Pregúntame primero el dominio y qué comportamiento deseo para las URLs antiguas. Define los requisitos de Cloudflare, canonical, hreflang, redirecciones y comprobaciones SEO; no cambies configuración ni DNS durante la fase de spec.
 
 ## Reglas de la hoja de ruta
 

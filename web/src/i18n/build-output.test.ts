@@ -47,12 +47,12 @@ describe('static build output', () => {
 		expect(englishHome).toContain('id="main-content"');
 		expect(spanishHome).toContain('Saltar al contenido principal');
 		expect(englishHome).toContain('Skip to main content');
-		expect(spanishHome).toContain('<link rel="canonical" href="https://telleria-art.pages.dev/">');
-		expect(englishHome).toContain('<link rel="canonical" href="https://telleria-art.pages.dev/en/">');
-		expect(spanishHome).toContain('hreflang="es" href="https://telleria-art.pages.dev/"');
-		expect(spanishHome).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/"');
-		expect(englishHome).toContain('hreflang="es" href="https://telleria-art.pages.dev/"');
-		expect(englishHome).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/"');
+		expect(spanishHome).toContain('<link rel="canonical" href="https://artelleria.com/">');
+		expect(englishHome).toContain('<link rel="canonical" href="https://artelleria.com/en/">');
+		expect(spanishHome).toContain('hreflang="es" href="https://artelleria.com/"');
+		expect(spanishHome).toContain('hreflang="en" href="https://artelleria.com/en/"');
+		expect(englishHome).toContain('hreflang="es" href="https://artelleria.com/"');
+		expect(englishHome).toContain('hreflang="en" href="https://artelleria.com/en/"');
 		expect(spanishHome).toContain('href="/" lang="es"');
 		expect(spanishHome).toContain('href="/en/" lang="en"');
 		expect(englishHome).toContain('href="/" lang="es"');
@@ -66,7 +66,7 @@ describe('static build output', () => {
 	});
 
 	it('emits localized home navigation, complete artwork cards, unique metadata, and WebPage JSON-LD', () => {
-		const siteUrl = 'https://telleria-art.pages.dev';
+		const siteUrl = 'https://artelleria.com';
 		const sitemapEntries = parseSitemapEntries(readBuildPage('sitemap.xml'));
 		const sitemapLocations = new Set(sitemapEntries.map((entry) => entry.location));
 		const homes = [
@@ -317,12 +317,12 @@ describe('static build output', () => {
 		expect(spanishCatalog).toContain('<h1');
 		expect(spanishCatalog).toContain('Obras — Alex Tellería');
 		expect(englishCatalog).toContain('Works — Alex Tellería');
-		expect(spanishCatalog).toContain('rel="canonical" href="https://telleria-art.pages.dev/obras/"');
-		expect(englishCatalog).toContain('rel="canonical" href="https://telleria-art.pages.dev/en/works/"');
-		expect(spanishCatalog).toContain('hreflang="es" href="https://telleria-art.pages.dev/obras/"');
-		expect(spanishCatalog).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/works/"');
-		expect(englishCatalog).toContain('hreflang="es" href="https://telleria-art.pages.dev/obras/"');
-		expect(englishCatalog).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/works/"');
+		expect(spanishCatalog).toContain('rel="canonical" href="https://artelleria.com/obras/"');
+		expect(englishCatalog).toContain('rel="canonical" href="https://artelleria.com/en/works/"');
+		expect(spanishCatalog).toContain('hreflang="es" href="https://artelleria.com/obras/"');
+		expect(spanishCatalog).toContain('hreflang="en" href="https://artelleria.com/en/works/"');
+		expect(englishCatalog).toContain('hreflang="es" href="https://artelleria.com/obras/"');
+		expect(englishCatalog).toContain('hreflang="en" href="https://artelleria.com/en/works/"');
 		// Presence follows the published `siteSettings` text per language: when the approved
 		// description exists only for one locale, the other catalog must stay silent (RF-20).
 		const spanishCatalogDescription = readMetaDescription(spanishCatalog);
@@ -357,12 +357,12 @@ describe('static build output', () => {
 		expect(englishIndex).toContain(`<title>${messages.en.exhibitionsTitle}</title>`);
 		expect(readMetaDescription(spanishIndex)).toBe(messages.es.exhibitionsMetaDescription);
 		expect(readMetaDescription(englishIndex)).toBe(messages.en.exhibitionsMetaDescription);
-		expect(spanishIndex).toContain('rel="canonical" href="https://telleria-art.pages.dev/exposiciones/"');
-		expect(englishIndex).toContain('rel="canonical" href="https://telleria-art.pages.dev/en/exhibitions/"');
-		expect(spanishIndex).toContain('hreflang="es" href="https://telleria-art.pages.dev/exposiciones/"');
-		expect(spanishIndex).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/exhibitions/"');
-		expect(englishIndex).toContain('hreflang="es" href="https://telleria-art.pages.dev/exposiciones/"');
-		expect(englishIndex).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/exhibitions/"');
+		expect(spanishIndex).toContain('rel="canonical" href="https://artelleria.com/exposiciones/"');
+		expect(englishIndex).toContain('rel="canonical" href="https://artelleria.com/en/exhibitions/"');
+		expect(spanishIndex).toContain('hreflang="es" href="https://artelleria.com/exposiciones/"');
+		expect(spanishIndex).toContain('hreflang="en" href="https://artelleria.com/en/exhibitions/"');
+		expect(englishIndex).toContain('hreflang="es" href="https://artelleria.com/exposiciones/"');
+		expect(englishIndex).toContain('hreflang="en" href="https://artelleria.com/en/exhibitions/"');
 		expect(spanishIndex).toContain('<h1');
 		expect(englishIndex).toContain('<h1');
 		expect(spanishIndex).not.toMatch(/<script\b/i);
@@ -386,16 +386,16 @@ describe('static build output', () => {
 				'es',
 				messages.es.contactTitle,
 				messages.es.contactMetaDescription,
-				'https://telleria-art.pages.dev/contacto/',
-				'https://telleria-art.pages.dev/en/contact/',
+				'https://artelleria.com/contacto/',
+				'https://artelleria.com/en/contact/',
 			],
 			[
 				englishPage,
 				'en',
 				messages.en.contactTitle,
 				messages.en.contactMetaDescription,
-				'https://telleria-art.pages.dev/en/contact/',
-				'https://telleria-art.pages.dev/contacto/',
+				'https://artelleria.com/en/contact/',
+				'https://artelleria.com/contacto/',
 			],
 		] as const) {
 			expect(page).toContain(`<html lang="${locale}">`);
@@ -458,12 +458,12 @@ describe('static build output', () => {
 		expect(englishIndex).toContain(`<title>${messages.en.criticalTextsTitle}</title>`);
 		expect(readMetaDescription(spanishIndex)).toBe(messages.es.criticalTextsMetaDescription);
 		expect(readMetaDescription(englishIndex)).toBe(messages.en.criticalTextsMetaDescription);
-		expect(spanishIndex).toContain('rel="canonical" href="https://telleria-art.pages.dev/textos-criticos/"');
-		expect(englishIndex).toContain('rel="canonical" href="https://telleria-art.pages.dev/en/critical-texts/"');
-		expect(spanishIndex).toContain('hreflang="es" href="https://telleria-art.pages.dev/textos-criticos/"');
-		expect(spanishIndex).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/critical-texts/"');
-		expect(englishIndex).toContain('hreflang="es" href="https://telleria-art.pages.dev/textos-criticos/"');
-		expect(englishIndex).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/critical-texts/"');
+		expect(spanishIndex).toContain('rel="canonical" href="https://artelleria.com/textos-criticos/"');
+		expect(englishIndex).toContain('rel="canonical" href="https://artelleria.com/en/critical-texts/"');
+		expect(spanishIndex).toContain('hreflang="es" href="https://artelleria.com/textos-criticos/"');
+		expect(spanishIndex).toContain('hreflang="en" href="https://artelleria.com/en/critical-texts/"');
+		expect(englishIndex).toContain('hreflang="es" href="https://artelleria.com/textos-criticos/"');
+		expect(englishIndex).toContain('hreflang="en" href="https://artelleria.com/en/critical-texts/"');
 		expect(spanishIndex).toContain('<h1');
 		expect(englishIndex).toContain('<h1');
 		expect(spanishIndex).not.toMatch(/<script\b/i);
@@ -499,22 +499,22 @@ describe('static build output', () => {
 
 		expect(sitemap).toContain('<?xml version="1.0" encoding="UTF-8"?>');
 		expect(sitemap).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/en/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/obras/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/en/works/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/contacto/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/en/contact/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/exposiciones/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/en/exhibitions/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/textos-criticos/</loc>');
-		expect(sitemap).toContain('<loc>https://telleria-art.pages.dev/en/critical-texts/</loc>');
-		expect(sitemap).toContain('hreflang="es" href="https://telleria-art.pages.dev/"');
-		expect(sitemap).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/"');
-		expect(sitemap).toContain('hreflang="es" href="https://telleria-art.pages.dev/obras/"');
-		expect(sitemap).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/works/"');
-		expect(sitemap).toContain('hreflang="es" href="https://telleria-art.pages.dev/contacto/"');
-		expect(sitemap).toContain('hreflang="en" href="https://telleria-art.pages.dev/en/contact/"');
+		expect(sitemap).toContain('<loc>https://artelleria.com/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/en/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/obras/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/en/works/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/contacto/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/en/contact/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/exposiciones/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/en/exhibitions/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/textos-criticos/</loc>');
+		expect(sitemap).toContain('<loc>https://artelleria.com/en/critical-texts/</loc>');
+		expect(sitemap).toContain('hreflang="es" href="https://artelleria.com/"');
+		expect(sitemap).toContain('hreflang="en" href="https://artelleria.com/en/"');
+		expect(sitemap).toContain('hreflang="es" href="https://artelleria.com/obras/"');
+		expect(sitemap).toContain('hreflang="en" href="https://artelleria.com/en/works/"');
+		expect(sitemap).toContain('hreflang="es" href="https://artelleria.com/contacto/"');
+		expect(sitemap).toContain('hreflang="en" href="https://artelleria.com/en/contact/"');
 		expect(sitemap).toContain('</urlset>');
 	});
 
@@ -556,8 +556,8 @@ describe('static build output', () => {
 		const entries = parseSitemapEntries(sitemap);
 		const sitemapLocations = new Set(entries.map((entry) => entry.location));
 		const publicPagePaths = new Set([
-			'https://telleria-art.pages.dev/',
-			'https://telleria-art.pages.dev/en/',
+			'https://artelleria.com/',
+			'https://artelleria.com/en/',
 			...sitemapLocations,
 		]);
 		const editorialDetailPages = [
@@ -567,14 +567,14 @@ describe('static build output', () => {
 			...publishedDetailPages('en/critical-texts'),
 		];
 
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/obras/');
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/en/works/');
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/exposiciones/');
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/en/exhibitions/');
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/textos-criticos/');
-		expect(sitemapLocations).toContain('https://telleria-art.pages.dev/en/critical-texts/');
+		expect(sitemapLocations).toContain('https://artelleria.com/obras/');
+		expect(sitemapLocations).toContain('https://artelleria.com/en/works/');
+		expect(sitemapLocations).toContain('https://artelleria.com/exposiciones/');
+		expect(sitemapLocations).toContain('https://artelleria.com/en/exhibitions/');
+		expect(sitemapLocations).toContain('https://artelleria.com/textos-criticos/');
+		expect(sitemapLocations).toContain('https://artelleria.com/en/critical-texts/');
 		for (const page of editorialDetailPages) {
-			expect(sitemapLocations).toContain(`https://telleria-art.pages.dev${page.path}`);
+			expect(sitemapLocations).toContain(`https://artelleria.com${page.path}`);
 		}
 		expect(sitemap).not.toContain('__not-published-t14__');
 		expect(sitemap).not.toContain('/404.html');
@@ -645,7 +645,7 @@ describe('static build output', () => {
 				expect(Array.from(description).length).toBeLessThanOrEqual(155);
 				expect(body.startsWith(description)).toBe(true);
 			}
-			expect(sitemapLocations).toContain(`https://telleria-art.pages.dev${page.path}`);
+			expect(sitemapLocations).toContain(`https://artelleria.com${page.path}`);
 			for (const relation of (Array.isArray(data.about) ? data.about : [])) {
 				expect(sitemapLocations).toContain(String((relation as Record<string, unknown>).url));
 			}
@@ -663,15 +663,15 @@ describe('static build output', () => {
 			expect(String(data.name).trim()).toBeTruthy();
 			expect(String((data.location as Record<string, unknown> | undefined)?.name).trim()).toBeTruthy();
 			expect(data.startDate).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
-			expect(sitemapLocations).toContain(`https://telleria-art.pages.dev${page.path}`);
+			expect(sitemapLocations).toContain(`https://artelleria.com${page.path}`);
 			if (image) {
-				expect(imageLocations).toContain(`https://telleria-art.pages.dev${page.path}`);
+				expect(imageLocations).toContain(`https://artelleria.com${page.path}`);
 				expect(image).toMatch(/\bwidth="\d+"/u);
 				expect(image).toMatch(/\bheight="\d+"/u);
 				expect(image).toMatch(/\bsrcset="/u);
 				expect(image).toMatch(/\balt="[^"]+"/u);
 			} else {
-				expect(imageLocations).not.toContain(`https://telleria-art.pages.dev${page.path}`);
+				expect(imageLocations).not.toContain(`https://artelleria.com${page.path}`);
 			}
 			for (const property of ['workFeatured', 'about'] as const) {
 				for (const relation of (Array.isArray(data[property]) ? data[property] : [])) {
@@ -746,17 +746,17 @@ describe('static build output', () => {
 		const imageLocations = parseSitemapEntries(readBuildPage('image-sitemap.xml')).map((entry) => entry.location);
 
 		for (const id of publishedRouteIds('obra')) {
-			expect(pageLocations).toContain(`https://telleria-art.pages.dev/obra/${id}/`);
-			expect(imageLocations).toContain(`https://telleria-art.pages.dev/obra/${id}/`);
+			expect(pageLocations).toContain(`https://artelleria.com/obra/${id}/`);
+			expect(imageLocations).toContain(`https://artelleria.com/obra/${id}/`);
 		}
 		for (const id of publishedRouteIds('en/work')) {
-			expect(pageLocations).toContain(`https://telleria-art.pages.dev/en/work/${id}/`);
+			expect(pageLocations).toContain(`https://artelleria.com/en/work/${id}/`);
 		}
 		for (const id of publishedRouteIds('series')) {
-			expect(pageLocations).toContain(`https://telleria-art.pages.dev/series/${id}/`);
+			expect(pageLocations).toContain(`https://artelleria.com/series/${id}/`);
 		}
 		for (const id of publishedRouteIds('en/series')) {
-			expect(pageLocations).toContain(`https://telleria-art.pages.dev/en/series/${id}/`);
+			expect(pageLocations).toContain(`https://artelleria.com/en/series/${id}/`);
 		}
 	});
 
@@ -983,7 +983,7 @@ function decodeXmlAttribute(value: string): string {
 			expect(title).toContain(`· ${page.locale.toUpperCase()} —`);
 
 			expect(page.html.match(/<link rel="canonical" href="([^"]*)"/u)?.[1]).toBe(
-				`https://telleria-art.pages.dev/${page.path}/`,
+				`https://artelleria.com/${page.path}/`,
 			);
 
 			const alternates = [...page.html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/gu)]
@@ -992,7 +992,7 @@ function decodeXmlAttribute(value: string): string {
 				.filter((locale) => versionsById.get(page.id)?.has(locale))
 				.map((locale) => ({
 					hreflang: locale,
-					href: `https://telleria-art.pages.dev/${versionsById.get(page.id)?.get(locale)}/`,
+					href: `https://artelleria.com/${versionsById.get(page.id)?.get(locale)}/`,
 				}));
 			const sortKey = ({ hreflang }: { hreflang: string }): string => hreflang;
 			expect(alternates.sort((first, second) => sortKey(first).localeCompare(sortKey(second)))).toEqual(

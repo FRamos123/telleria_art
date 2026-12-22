@@ -53,7 +53,7 @@ const alternatePaths: Partial<Record<Locale, string>> = {
 		? { en: `/en/critical-texts/${encodeURIComponent(criticalText.id)}/` }
 		: {}),
 };
-const siteUrl = Astro.site ?? new URL('https://telleria-art.pages.dev');
+const siteUrl = Astro.site ?? new URL('https://artelleria.com');
 const canonicalUrl = new URL(criticalTextPath, siteUrl).href;
 const title = `${translation.title} — ${messages.criticalTextsTitle}`;
 const description = deriveCriticalTextMetaDescription(translation.body);

@@ -16,7 +16,7 @@ interface Props {
 
 const { locale, title, description, canonicalPath, alternatePaths = {}, preloadEditorialFonts = false } = Astro.props;
 const messages = getMessages(locale);
-const siteUrl = Astro.site ?? new URL('https://telleria-art.pages.dev');
+const siteUrl = Astro.site ?? new URL('https://artelleria.com');
 const canonicalUrl = canonicalPath ? new URL(canonicalPath, siteUrl).href : undefined;
 const languagePaths: Partial<Record<Locale, string>> = {
 	...alternatePaths,

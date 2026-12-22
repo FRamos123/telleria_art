@@ -4,7 +4,7 @@ import { loadCatalogContent } from '../infrastructure/sanity/catalog-content';
 
 export const GET: APIRoute = async ({ site }) => {
 	const catalog = await loadCatalogContent();
-	const siteUrl = site ?? new URL('https://telleria-art.pages.dev');
+	const siteUrl = site ?? new URL('https://artelleria.com');
 	const imageOptions = {
 		projectId: import.meta.env.SANITY_PROJECT_ID ?? '',
 		dataset: import.meta.env.SANITY_DATASET ?? '',

@@ -4,7 +4,7 @@ import { createSitemapXml } from '../infrastructure/sitemap';
 
 export const GET: APIRoute = async ({ site }) => {
 	const catalog = await loadCatalogContent();
-	const siteUrl = site ?? new URL('https://telleria-art.pages.dev');
+	const siteUrl = site ?? new URL('https://artelleria.com');
 
 	return new Response(createSitemapXml(catalog, siteUrl), {
 		headers: { 'Content-Type': 'application/xml; charset=utf-8' },

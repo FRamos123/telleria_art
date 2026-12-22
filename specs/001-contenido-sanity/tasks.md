@@ -166,7 +166,7 @@
   - Lighthouse CLI 13.5.0, preview local, móvil 375×812/DPR 1, throttling simulado: serie ES P98/A100/SEO100; serie EN P98/A100/SEO100. CLS ES 0.017/EN 0.001; TBT 0 ms. Chrome DevTools Lighthouse confirmó A100 y SEO100 en ambas; Best Practices 77 por cookie de tercero e issue reportado abajo, fuera de los umbrales de esta tarea.
   - Nota de QA: DevTools reportó «Lazy-loaded images should have explicit dimensions» para una imagen de tarjeta; se inspeccionó el elemento y contiene `width="1528"`, `height="2048"` y ratio intrínseco calculado. No se observó dimensión ausente en el HTML.
   - Los textos aprobados ya estaban publicados por la persona usuaria durante esta tarea; el agente solo consultó Sanity en lectura y no modificó contenido.
-  - Seguimiento de publicación (2026-10-26): el preview local ya contiene los nuevos alts, pero el HTML servido por `telleria-art.pages.dev` sigue devolviendo «aupa madrid» / «shadow man» en ES/EN (HTTP 200). Hace falta que Cloudflare Pages reconstruya después de la publicación en Sanity; el agente no inició un despliegue.
+  - Seguimiento de publicación (2026-10-26): el preview local ya contiene los nuevos alts, pero el HTML servido por `artelleria.com` sigue devolviendo «aupa madrid» / «shadow man» en ES/EN (HTTP 200). Hace falta que Cloudflare Pages reconstruya después de la publicación en Sanity; el agente no inició un despliegue.
 
 - [x] **T29. Añadir nombre interno y preview legible a las series en Studio.** RF-23
   - Hecho cuando: el documento compartido exige un nombre interno no vacío; Sanity lo muestra como título en listados y selectores de referencias, conservando la imagen como media; los nombres ES/EN de las traducciones siguen independientes y el nombre interno no aparece en la salida pública.

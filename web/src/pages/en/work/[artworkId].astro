@@ -67,7 +67,7 @@ const messages = getMessages(locale);
 const title = `${translation.title} · ${Astro.props.titleYear} · ${locale.toUpperCase()} — ${messages.brandName}`;
 const canonicalPath = `/en/work/${encodeURIComponent(artwork.id)}/`;
 const alternatePaths = { es: `/obra/${encodeURIComponent(artwork.id)}/` };
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? new URL('https://telleria-art.pages.dev')).href;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? new URL('https://artelleria.com')).href;
 ---
 
 <BaseLayout locale={locale} title={title} description={translation.seoDescription} canonicalPath={canonicalPath} alternatePaths={alternatePaths}>
