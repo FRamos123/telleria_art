@@ -600,10 +600,15 @@ describe('catalog presentation components', () => {
 		expect(baseLayout).toContain('preloadEditorialFonts?: boolean');
 		expect(baseLayout).toContain('preloadEditorialFonts = false');
 		expect(baseLayout).toContain('preloadEditorialFonts &&');
+		expect(baseLayout).toContain('preloadEditorialItalicFonts?: boolean');
+		expect(baseLayout).toContain('preloadEditorialItalicFonts = false');
+		expect(baseLayout).toContain('preloadEditorialItalicFonts &&');
 		for (const font of [
 			'/fonts/bodoni-moda-400-latin.woff2',
 			'/fonts/newsreader-400-latin.woff2',
 			'/fonts/geist-latin.woff2',
+			'/fonts/bodoni-moda-400-italic-latin.woff2',
+			'/fonts/newsreader-400-italic-latin.woff2',
 		]) {
 			expect(baseLayout).toContain(font);
 		}
@@ -611,6 +616,10 @@ describe('catalog presentation components', () => {
 		expect(englishHomePage).toContain('preloadEditorialFonts={true}');
 		expect(spanishContactPage).toContain('preloadEditorialFonts={true}');
 		expect(englishContactPage).toContain('preloadEditorialFonts={true}');
+		expect(spanishHomePage).toContain('preloadEditorialItalicFonts={true}');
+		expect(englishHomePage).toContain('preloadEditorialItalicFonts={true}');
+		expect(spanishContactPage).not.toContain('preloadEditorialItalicFonts={true}');
+		expect(englishContactPage).not.toContain('preloadEditorialItalicFonts={true}');
 	});
 
 	it('composes the series directory, responsive artwork grid, and localized empty state', () => {

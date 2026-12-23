@@ -5,8 +5,10 @@ import {
 } from '@sanity/image-url'
 import type { BuildSanityConfig } from './client'
 
-const RESPONSIVE_WIDTHS = [320, 640, 960, 1280, 1600, 2000] as const
+const RESPONSIVE_WIDTHS = [320, 480, 640, 960, 1280, 1600, 2000] as const
 const MAX_IMAGE_WIDTH = 2000
+/** Calidad mínima del CDN para todas las variantes (Spec 007: la calidad es prioritaria). */
+const IMAGE_QUALITY = 85
 
 export interface SanityImageProjection {
 	asset: {
@@ -60,7 +62,7 @@ export function createResponsiveImage(
 	})
 	const widths = responsiveWidths(image, aspectRatio)
 	const variants = widths.map((variantWidth) => {
-		let variant = builder.width(variantWidth).format('webp')
+		let variant = builder.width(variantWidth).format('webp').quality(IMAGE_QUALITY)
 		if (aspectRatio !== undefined) {
 			variant = variant.height(Math.max(1, Math.round(variantWidth / aspectRatio)))
 		}

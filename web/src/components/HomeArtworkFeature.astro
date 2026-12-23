@@ -6,6 +6,7 @@ import type { MappedArtwork } from '../infrastructure/sanity/mappers';
 import type { ResponsiveImage } from '../infrastructure/sanity/image-url';
 import ArtworkTechnicalSheet from './ArtworkTechnicalSheet.astro';
 import EditorialImage from './EditorialImage.astro';
+import { EDITORIAL_FEATURE_IMAGE_SIZES } from './editorial-image-sizes';
 
 interface Props {
 	artwork: MappedArtwork;
@@ -71,7 +72,7 @@ const detailsColumnClasses = reversed
 				altText={translation.altText}
 				className="h-auto w-full object-contain"
 				loading={loading}
-				sizes="(min-width: 1280px) 58vw, 100vw"
+				sizes={EDITORIAL_FEATURE_IMAGE_SIZES}
 			/>
 		</a>
 	</figure>

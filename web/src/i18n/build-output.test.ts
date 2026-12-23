@@ -23,6 +23,15 @@ function readMetaTitle(page: string): string | undefined {
 }
 
 describe('static build output', () => {
+	it('publishes HSTS, X-Frame-Options and COOP headers for every route', () => {
+		const headers = readBuildPage('_headers');
+		expect(headers).toContain('/*');
+		expect(headers).toContain('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+		expect(headers).not.toMatch(/Strict-Transport-Security:[^\r\n]*preload/u);
+		expect(headers).toContain('X-Frame-Options: DENY');
+		expect(headers).toContain('Cross-Origin-Opener-Policy: same-origin');
+	});
+
 	it('keeps inventory numbers out of every public page body and browser title', () => {
 		const directory = new URL('../../dist/', import.meta.url);
 		for (const path of readdirSync(directory, { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.html'))) {
@@ -272,8 +281,10 @@ describe('static build output', () => {
 
 	it('preloads only home fonts and reserves the first selected artwork image', () => {
 		const expectedFonts = [
+			'/fonts/bodoni-moda-400-italic-latin.woff2',
 			'/fonts/bodoni-moda-400-latin.woff2',
 			'/fonts/geist-latin.woff2',
+			'/fonts/newsreader-400-italic-latin.woff2',
 			'/fonts/newsreader-400-latin.woff2',
 		].sort();
 		for (const path of ['index.html', 'en/index.html']) {
@@ -294,6 +305,24 @@ describe('static build output', () => {
 				expect(width).toBeDefined();
 				expect(height).toBeDefined();
 				expect(figure).toMatch(new RegExp(`style="[^"]*aspect-ratio:\\s*${width}\\s*\\/\\s*${height}`, 'u'));
+			}
+
+			if (artworkArticles.length > 0) {
+				const heroImages = [...html.matchAll(/<img\b[^>]*\bfetchpriority="high"[^>]*>/gu)]
+					.map(([image]) => image ?? '');
+				expect(heroImages).toHaveLength(1);
+				const heroImage = heroImages[0] ?? '';
+				expect(heroImage).toContain('alt=""');
+				expect(heroImage).toContain('decoding="async"');
+				expect(heroImage).toContain('loading="eager"');
+				expect(html).not.toMatch(/background-image:[^;}]*url\('https:\/\/cdn\.sanity\.io/u);
+				const firstArticleImage = /<img\b[^>]*\bloading="eager"[^>]*>/u.exec(artworkArticles[0] ?? '')?.[0] ?? '';
+				expect(heroImage.match(/\bsrcset="([^"]*)"/u)?.[1])
+					.toBe(firstArticleImage.match(/\bsrcset="([^"]*)"/u)?.[1]);
+				expect(heroImage.match(/\bsizes="([^"]*)"/u)?.[1])
+					.toBe(firstArticleImage.match(/\bsizes="([^"]*)"/u)?.[1]);
+			} else {
+				expect(html).not.toMatch(/\bfetchpriority="high"/u);
 			}
 		}
 
@@ -405,6 +434,12 @@ describe('static build output', () => {
 				'/fonts/geist-latin.woff2',
 			]) {
 				expect(page).toContain(`rel="preload" href="${font}" as="font"`);
+			}
+			for (const italicFont of [
+				'/fonts/bodoni-moda-400-italic-latin.woff2',
+				'/fonts/newsreader-400-italic-latin.woff2',
+			]) {
+				expect(page).not.toContain(`rel="preload" href="${italicFont}"`);
 			}
 			expect(page).toContain(`<title>${title}</title>`);
 			expect(page).toContain(messages[locale].contactPageHeading);

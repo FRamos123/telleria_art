@@ -34,10 +34,12 @@ describe('Sanity responsive image URLs', () => {
 		})
 
 		expect(image.src).toContain('fm=webp')
+		expect(image.src).toContain('q=85')
 		expect(variants.map(({ width }: { width: number }) => width)).toEqual([
-			320, 640, 960, 1280, 1600, 1680,
+			320, 480, 640, 960, 1280, 1600, 1680,
 		])
 		expect(variants.every(({ url }: { url: string }) => url?.includes('fm=webp'))).toBe(true)
+		expect(variants.every(({ url }: { url: string }) => url?.includes('q=85'))).toBe(true)
 		expect(variants.every(({ width }: { width: number }) => width <= 2000)).toBe(true)
 	})
 
@@ -73,7 +75,7 @@ describe('Sanity responsive image URLs', () => {
 		expect(image).toMatchObject({ width: 800, height: 1200 })
 		expect(image.srcSet.split(', ').map((variant: string) =>
 			Number.parseInt(variant.split(' ').at(-1) ?? '', 10),
-		)).toEqual([320, 640, 800])
+		)).toEqual([320, 480, 640, 800])
 	})
 
 	it('limits the longer served side to 2000 pixels for portrait assets', async () => {

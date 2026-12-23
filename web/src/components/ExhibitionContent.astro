@@ -5,6 +5,7 @@ import { getMessages } from '../i18n';
 import type { MappedExhibition } from '../infrastructure/sanity/mappers';
 import type { ResponsiveImage } from '../infrastructure/sanity/image-url';
 import EditorialImage from './EditorialImage.astro';
+import { EDITORIAL_FEATURE_IMAGE_SIZES } from './editorial-image-sizes';
 import HomeContactSection from './HomeContactSection.astro';
 
 interface RelatedDestination {
@@ -79,7 +80,7 @@ const responsiveImage = image
 					altText={exhibitionImage.altText}
 					className="h-auto w-full object-contain"
 					loading="eager"
-					sizes="(min-width: 1280px) 58vw, 100vw"
+					sizes={EDITORIAL_FEATURE_IMAGE_SIZES}
 				/>
 			</figure>
 		)}

@@ -12,9 +12,19 @@ interface Props {
 	canonicalPath?: string;
 	alternatePaths?: Partial<Record<Locale, string>>;
 	preloadEditorialFonts?: boolean;
+	/** Precarga además las cursivas Bodoni/Newsreader latin (Spec 007: solo la home las usa por encima del pliegue). */
+	preloadEditorialItalicFonts?: boolean;
 }
 
-const { locale, title, description, canonicalPath, alternatePaths = {}, preloadEditorialFonts = false } = Astro.props;
+const {
+	locale,
+	title,
+	description,
+	canonicalPath,
+	alternatePaths = {},
+	preloadEditorialFonts = false,
+	preloadEditorialItalicFonts = false,
+} = Astro.props;
 const messages = getMessages(locale);
 const siteUrl = Astro.site ?? new URL('https://artelleria.com');
 const canonicalUrl = canonicalPath ? new URL(canonicalPath, siteUrl).href : undefined;
@@ -36,13 +46,20 @@ const languagePaths: Partial<Record<Locale, string>> = {
 				<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 			</>
 		)}
+		{preloadEditorialItalicFonts && (
+			<>
+				<link rel="preload" href="/fonts/bodoni-moda-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+				<link rel="preload" href="/fonts/newsreader-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+			</>
+		)}
 		<title>{title ?? messages.brandName}</title>
 		{description && <meta name="description" content={description} />}
 		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 		{canonicalUrl && Object.entries(languagePaths).map(([alternateLocale, path]) => (
 			path && <link rel="alternate" hreflang={alternateLocale} href={new URL(path, siteUrl).href} />
 		))}
-		<link rel="icon" href="/favicon.png" />
+		<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 	</head>
 	<body class="m-0 min-h-screen bg-surface-container-lowest font-body-md text-on-surface">
 		<div class="flex min-h-screen flex-col">

@@ -11,6 +11,7 @@ import type {
 import type { ResponsiveImage } from '../infrastructure/sanity/image-url';
 import AvailabilityLabel from './AvailabilityLabel.astro';
 import EditorialImage from './EditorialImage.astro';
+import { EDITORIAL_FEATURE_IMAGE_SIZES } from './editorial-image-sizes';
 import ArtworkTechnicalSheet from './ArtworkTechnicalSheet.astro';
 import ArtworkCriticalTexts from './ArtworkCriticalTexts.astro';
 
@@ -227,7 +228,7 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 						altText={translation.altText}
 						className="h-auto max-h-full w-full object-contain select-none"
 						loading="eager"
-						sizes="(min-width: 1280px) 58vw, 100vw"
+						sizes={EDITORIAL_FEATURE_IMAGE_SIZES}
 					/>
 				</div>
 				<div class="pointer-events-none absolute bottom-space-sm left-space-sm z-20 border border-outline-variant bg-surface-container-lowest px-space-sm py-space-xs font-label-caption text-label-caption uppercase text-on-surface-variant">
@@ -441,7 +442,7 @@ const visualArtworkJsonLd = JSON.stringify(visualArtwork).replaceAll('<', '\\u00
 							altText={nextArtworkTranslation.altText}
 							className="h-full w-full object-cover"
 							loading="lazy"
-							sizes="(min-width: 1280px) 40vw, 100vw"
+							sizes="(min-width: 1280px) 507px, (min-width: 768px) calc((100vw - 3rem) * 3 / 8), calc(100vw - 3rem)"
 						/>
 						<span class="absolute left-space-sm top-space-sm bg-carmine-surface px-space-sm py-space-xs font-label-caption text-label-caption uppercase text-secondary">
 							{messages.artworkNextInSeriesBadge}
